@@ -15,11 +15,13 @@ interface ChildSheet {
 
 type Store = Record<ChildId, ChildSheet>;
 
+const TAB_LABEL: Record<ChildId, string> = { younger: '7살', older: '10살' };
+
 const STORAGE_KEY = 'hangul-worksheet:v1';
 
 const DEFAULTS: Store = {
   younger: {
-    name: '7살',
+    name: '',
     text: findPreset('u1')!.items.join('\n'),
     settings: {
       title: '모음 따라 쓰기',
@@ -33,7 +35,7 @@ const DEFAULTS: Store = {
     },
   },
   older: {
-    name: '10살',
+    name: '',
     text: findPreset('t-vowel-w')!.items.join('\n'),
     settings: {
       title: '헷갈리는 모음 낱말',
@@ -53,6 +55,11 @@ function loadStore(): Store {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULTS;
     const parsed = JSON.parse(raw) as Partial<Store>;
+    // 예전 기본값('7살'/'10살')이 이름 칸에 찍히지 않도록 지운다.
+    for (const id of ['younger', 'older'] as ChildId[]) {
+      const c = parsed[id];
+      if (c && (c.name === '7살' || c.name === '10살')) c.name = '';
+    }
     return {
       younger: { ...DEFAULTS.younger, ...parsed.younger, settings: { ...DEFAULTS.younger.settings, ...parsed.younger?.settings } },
       older: { ...DEFAULTS.older, ...parsed.older, settings: { ...DEFAULTS.older.settings, ...parsed.older?.settings } },
@@ -138,7 +145,7 @@ export default function App() {
               className={active === id ? 'tab active' : 'tab'}
               onClick={() => setActive(id)}
             >
-              {store[id].name}
+              {TAB_LABEL[id]}
             </button>
           ))}
         </nav>
@@ -222,13 +229,13 @@ export default function App() {
           </label>
 
           <label className="field">
-            <span>이름표 (학습지 이름 칸에 흐리게 표시)</span>
+            <span>이름 (비워두면 아이가 직접 씀)</span>
             <input value={sheet.name} onChange={(e) => update({ name: e.target.value })} />
           </label>
 
           <div className="actions">
             <button className="primary" onClick={() => print([active])}>
-              🖨 {sheet.name} 학습지 인쇄 ({pages.length}장)
+              🖨 {TAB_LABEL[active]} 학습지 인쇄 ({pages.length}장)
             </button>
             <button onClick={() => print(['younger', 'older'])}>
               둘 다 인쇄 ({pagesByChild.younger.length + pagesByChild.older.length}장)
