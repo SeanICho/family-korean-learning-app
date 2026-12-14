@@ -18,6 +18,7 @@ export interface SheetSettings {
   blankCount: number; // 빈칸(묶음) 수
   cross: boolean; // 십자 보조선
   traceStyle: TraceStyle;
+  strokeOrder: boolean; // 본보기 칸에 획순 번호·화살표 (자모만)
 }
 
 export interface Cell {

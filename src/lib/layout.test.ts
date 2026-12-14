@@ -9,6 +9,7 @@ const base: SheetSettings = {
   blankCount: 3,
   cross: true,
   traceStyle: 'dots',
+  strokeOrder: true,
 };
 
 describe('parseItems / toChars', () => {

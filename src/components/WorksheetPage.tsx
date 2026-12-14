@@ -1,5 +1,6 @@
 import { memo } from 'react';
-import { baselineRatio, dotsFor, FONT_FAMILY, FONT_RATIO, FONT_WEIGHT } from '../lib/dots';
+import { STROKES, type Stroke } from '../data/strokes';
+import { baselineRatio, dotsFor, FONT_FAMILY, FONT_RATIO, FONT_WEIGHT, inkBox } from '../lib/dots';
 import { MARGIN, PAGE_H, PAGE_W, PT_PER_IN, type Cell, type Page, type SheetSettings } from '../lib/layout';
 
 interface Props {
@@ -35,7 +36,18 @@ function Glyph({ cell, settings }: { cell: Cell; settings: SheetSettings }) {
     textAnchor: 'middle' as const,
   };
 
-  if (kind === 'model') return <text {...textProps} fill={INK}>{ch}</text>;
+  if (kind === 'model') {
+    const strokes = settings.strokeOrder ? STROKES[ch] : undefined;
+    if (!strokes) return <text {...textProps} fill={INK}>{ch}</text>;
+    return (
+      <g>
+        <text {...textProps} fill="#b9b9b9">
+          {ch}
+        </text>
+        <StrokeGuide ch={ch} strokes={strokes} x={x} y={y} size={size} />
+      </g>
+    );
+  }
 
   if (settings.traceStyle === 'gray') return <text {...textProps} fill="#cfcfcf">{ch}</text>;
 
@@ -63,6 +75,84 @@ function Glyph({ cell, settings }: { cell: Cell; settings: SheetSettings }) {
       {dots.map((d, i) => (
         <circle key={i} cx={x + d.x * size} cy={y + d.y * size} r={r} />
       ))}
+    </g>
+  );
+}
+
+const ORDER = '#d62f2f';
+
+/** 획마다 빨간 화살표와 번호. 번호는 획이 시작하는 반대쪽으로 살짝 밀어서 획을 가리지 않게 한다. */
+function StrokeGuide({ ch, strokes, x, y, size }: { ch: string; strokes: Stroke[]; x: number; y: number; size: number }) {
+  const b = inkBox(ch);
+  const map = ([u, v]: [number, number]): [number, number] => [
+    x + (b.left + u * b.width) * size,
+    y + (b.top + v * b.height) * size,
+  ];
+  const lw = Math.max(0.8, size * 0.016);
+  const head = size * 0.055;
+  const badgeR = size * 0.062;
+  // 번호 위치: 획 시작점의 바깥쪽 후보 중 이미 놓인 번호·다른 획 시작점과 겹치지 않는 곳
+  const placed: [number, number][] = [];
+  const badges = strokes.map((st) => {
+    const pts = st.map(map);
+    const [sx, sy] = pts[0];
+    const [nx, ny] = pts[1];
+    const d = Math.atan2(ny - sy, nx - sx);
+    const k = badgeR * 1.3;
+    const cands = [Math.PI, Math.PI * 0.75, -Math.PI * 0.75, Math.PI / 2, -Math.PI / 2].map(
+      (a) => [sx + Math.cos(d + a) * k, sy + Math.sin(d + a) * k] as [number, number],
+    );
+    const clearance = (c: [number, number]) =>
+      Math.min(Infinity, ...placed.map(([px, py]) => Math.hypot(c[0] - px, c[1] - py)));
+    let best = cands[0];
+    if (clearance(best) < badgeR * 2.1) {
+      best = cands.reduce((a, c) => (clearance(c) > clearance(a) ? c : a), cands[0]);
+      if (clearance(best) < badgeR * 2.1) {
+        // 그래도 겹치면 더 멀리
+        const far = [sx - Math.cos(d) * k * 2.2, sy - Math.sin(d) * k * 2.2] as [number, number];
+        if (clearance(far) > clearance(best)) best = far;
+      }
+    }
+    placed.push(best);
+    return best;
+  });
+  return (
+    <g>
+      {strokes.map((st, i) => {
+        const pts = st.map(map);
+        const [ex, ey] = pts[pts.length - 1];
+        const [px, py] = pts[pts.length - 2];
+        const ang = Math.atan2(ey - py, ex - px);
+        const tip = (a: number, r: number) => `${ex + Math.cos(ang + a) * r},${ey + Math.sin(ang + a) * r}`;
+        // 끝점 바로 앞에서 선을 멈추고 화살촉을 그린다
+        const line = pts.slice(0, -1).concat([[ex - Math.cos(ang) * head * 0.8, ey - Math.sin(ang) * head * 0.8]]);
+        const [bx, by] = badges[i];
+        return (
+          <g key={i}>
+            <polyline
+              points={line.map((p) => p.join(',')).join(' ')}
+              fill="none"
+              stroke={ORDER}
+              strokeWidth={lw}
+              strokeLinejoin="round"
+              strokeLinecap="round"
+            />
+            <polygon points={`${ex},${ey} ${tip(Math.PI * 0.85, head)} ${tip(-Math.PI * 0.85, head)}`} fill={ORDER} />
+            <circle cx={bx} cy={by} r={badgeR} fill="#fff" stroke={ORDER} strokeWidth={lw * 0.7} />
+            <text
+              x={bx}
+              y={by + badgeR * 0.42}
+              fontSize={badgeR * 1.25}
+              fontWeight={700}
+              fontFamily={FONT_FAMILY}
+              textAnchor="middle"
+              fill={ORDER}
+            >
+              {i + 1}
+            </text>
+          </g>
+        );
+      })}
     </g>
   );
 }

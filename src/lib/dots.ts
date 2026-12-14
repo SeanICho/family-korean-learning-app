@@ -64,6 +64,36 @@ export function baselineRatio(): number {
 export function resetMetrics() {
   baselineCache = null;
   dotCache.clear();
+  boxCache.clear();
+}
+
+export interface InkBox {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+const boxCache = new Map<string, InkBox>();
+
+/** 칸 안에서 글자 잉크가 차지하는 영역 (칸 기준 0..1) */
+export function inkBox(ch: string): InkBox {
+  const hit = boxCache.get(ch);
+  if (hit) return hit;
+  const c = ctx();
+  c.font = fontCss(FONT_RATIO * S);
+  c.textAlign = 'center';
+  c.textBaseline = 'alphabetic';
+  const m = c.measureText(ch);
+  const base = baselineRatio() * S;
+  const box = {
+    left: (S / 2 - m.actualBoundingBoxLeft) / S,
+    top: (base - m.actualBoundingBoxAscent) / S,
+    width: (m.actualBoundingBoxLeft + m.actualBoundingBoxRight) / S,
+    height: (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) / S,
+  };
+  boxCache.set(ch, box);
+  return box;
 }
 
 const dotCache = new Map<string, Dot[]>();

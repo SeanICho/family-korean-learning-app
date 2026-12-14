@@ -29,6 +29,7 @@ const DEFAULTS: Store = {
       blankCount: 3,
       cross: true,
       traceStyle: 'dots',
+      strokeOrder: true,
     },
   },
   older: {
@@ -36,12 +37,13 @@ const DEFAULTS: Store = {
     text: findPreset('t-vowel-w')!.items.join('\n'),
     settings: {
       title: '헷갈리는 모음 낱말',
-      boxIn: 0.7,
+      boxIn: 0.8,
       showModel: true,
       traceCount: 2,
       blankCount: 2,
       cross: true,
       traceStyle: 'dots',
+      strokeOrder: true,
     },
   },
 };
@@ -204,6 +206,15 @@ export default function App() {
               ))}
             </div>
           </div>
+
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={s.strokeOrder}
+              onChange={(e) => updateSettings({ strokeOrder: e.target.checked })}
+            />
+            본보기 칸에 획순 번호·화살표 (자음·모음 한 글자일 때)
+          </label>
 
           <label className="check">
             <input type="checkbox" checked={s.cross} onChange={(e) => updateSettings({ cross: e.target.checked })} />
