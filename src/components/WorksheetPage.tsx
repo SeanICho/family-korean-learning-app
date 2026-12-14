@@ -173,6 +173,12 @@ function Box({ cell, cross }: { cell: Cell; cross: boolean }) {
   );
 }
 
+/** 제목이 이름 칸을 침범하지 않게 글자 크기를 줄인다 (제목 영역 약 290pt) */
+function titleSize(title: string) {
+  const units = Array.from(title).reduce((n, ch) => n + (/[ -~]/.test(ch) ? 0.55 : 1), 0);
+  return Math.max(11, Math.min(20, 290 / Math.max(1, units)));
+}
+
 function WorksheetPageImpl({ page, pageIndex, pageCount, settings, childName }: Props) {
   const top = MARGIN;
   const right = PAGE_W - MARGIN;
@@ -189,7 +195,7 @@ function WorksheetPageImpl({ page, pageIndex, pageCount, settings, childName }: 
       <rect width={PAGE_W} height={PAGE_H} fill="#fff" />
 
       {/* 머리: 제목, 이름, 날짜 */}
-      <text x={MARGIN} y={top + 22} fontSize={20} fontWeight={700} {...label}>
+      <text x={MARGIN} y={top + 22} fontSize={titleSize(settings.title || '한글 쓰기')} fontWeight={700} {...label}>
         {settings.title || '한글 쓰기'}
       </text>
       <text x={right - 250} y={top + 22} fontSize={12} {...label}>

@@ -248,6 +248,337 @@ textarea {
   }
 }
 
+
+/* ── 학습지: 아이 탭, 자모 고르기 ── */
+.kid-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.kid-tabs button,
+.picker-keys button,
+.rate-btns button,
+.btn-row button,
+.record > button,
+.lesson-head .day-nav > button {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.kid-tabs button.on {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+  font-weight: 700;
+}
+.picker summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--green);
+  font-weight: 700;
+}
+.picker-row {
+  margin-top: 8px;
+}
+.picker-row > span {
+  font-size: 12px;
+  color: #666;
+}
+.picker-keys {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  gap: 4px;
+  margin-top: 4px;
+}
+.picker-keys button {
+  padding: 6px 0;
+  font-size: 18px;
+}
+.picker-keys button.on {
+  background: var(--green-soft);
+  border-color: var(--green);
+  font-weight: 700;
+}
+button.link {
+  border: 0;
+  background: none;
+  color: var(--green);
+  text-decoration: underline;
+  padding: 4px 0;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* ── 수업 카드 ── */
+.lesson {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.card h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+.card ul,
+.card ol {
+  margin: 6px 0;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+.step h3 .n {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 13px;
+}
+.step h3 .min {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--green);
+  background: var(--green-soft);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+.day-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.day-nav > button {
+  font-size: 18px;
+}
+.day-nav > button:disabled {
+  opacity: 0.3;
+}
+.day-title {
+  flex: 1;
+  text-align: center;
+}
+.day-title h2 {
+  margin: 4px 0 0;
+  font-size: 20px;
+}
+.day-meta {
+  font-size: 13px;
+  color: #666;
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.pill {
+  background: #fde7c7;
+  color: #8a5300;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 12px;
+}
+.pill.done {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.dots {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 4px;
+  margin: 12px 0 8px;
+}
+.dot {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 6px;
+  font-size: 11px;
+  padding: 4px 0;
+  cursor: pointer;
+  color: #777;
+}
+.dot.wk {
+  background: #fff7e6;
+}
+.dot.done {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.dot.cur {
+  outline: 2px solid #e08a00;
+  outline-offset: 1px;
+}
+.theme {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: #555;
+  justify-content: center;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0;
+}
+.btn-row button.primary,
+.record > button.primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+  font-weight: 700;
+}
+.muted {
+  color: #666;
+  font-size: 14px;
+}
+.small {
+  font-size: 12px;
+}
+.small a {
+  color: var(--green);
+}
+.note,
+.tip,
+.warn,
+.review,
+.mission {
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 14px;
+  margin: 8px 0;
+}
+.note,
+.tip {
+  background: #f3f7f4;
+}
+.warn {
+  background: #fff1e6;
+  color: #8a4b00;
+}
+.review {
+  background: #fff7e6;
+}
+.mission {
+  background: #fff3f3;
+  font-weight: 700;
+}
+.lyrics {
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  background: #fafaf7;
+  border-radius: 8px;
+  padding: 10px 10px 10px 34px !important;
+}
+.ladder li {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+.ladder .lvl {
+  font-size: 11px;
+  color: var(--green);
+  font-weight: 700;
+}
+.ladder .a {
+  color: #555;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.kid {
+  background: #fafaf7;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.items {
+  font-size: 17px;
+  margin: 4px 0;
+}
+.rate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px dashed #e4e0d6;
+}
+.rate-item {
+  font-size: 15px;
+}
+.rate-btns {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.rate-btns button {
+  padding: 5px 8px;
+  font-size: 13px;
+}
+.rate-btns button.on.good {
+  background: #2f8f5b;
+  border-color: #2f8f5b;
+  color: #fff;
+}
+.rate-btns button.on.ok {
+  background: #e0a100;
+  border-color: #e0a100;
+  color: #fff;
+}
+.rate-btns button.on.again {
+  background: #d24b4b;
+  border-color: #d24b4b;
+  color: #fff;
+}
+.record > button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+}
+.record .field,
+.setup-body {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+@media (max-width: 640px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
+  .dots {
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .lesson {
+    padding: 10px;
+  }
+}
+
 @page {
   size: letter;
   margin: 0;

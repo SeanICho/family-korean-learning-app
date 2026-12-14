@@ -2,6 +2,16 @@
 // 자모 목록은 『재외동포를 위한 한국어 (영어권) 1-1』(국립국제교육원, 2017)의 단원 구성을 따른다.
 // 단어·문장 예시는 이 앱에서 직접 만든 것이며 교재 본문이 아니다.
 
+import {
+  ALL_CONSONANTS,
+  ALL_JAMO,
+  ALL_VOWELS,
+  BASIC_CONSONANTS,
+  BASIC_VOWELS,
+  COMPLEX_VOWELS,
+  DOUBLE_CONSONANTS,
+} from './jamo';
+
 export interface Preset {
   id: string;
   label: string;
@@ -14,6 +24,18 @@ export interface PresetGroup {
 }
 
 export const PRESET_GROUPS: PresetGroup[] = [
+  {
+    label: '자음·모음 전체',
+    presets: [
+      { id: 'all-jamo', label: '자음 19 + 모음 21 (전체 40자)', items: ALL_JAMO },
+      { id: 'all-cons', label: '자음 전체 19자', items: ALL_CONSONANTS },
+      { id: 'basic-cons', label: '기본 자음 14자', items: BASIC_CONSONANTS },
+      { id: 'double-cons', label: '쌍자음 5자', items: DOUBLE_CONSONANTS },
+      { id: 'all-vowels', label: '모음 전체 21자', items: ALL_VOWELS },
+      { id: 'basic-vowels', label: '기본 모음 10자', items: BASIC_VOWELS },
+      { id: 'complex-vowels', label: '이중 모음 11자', items: COMPLEX_VOWELS },
+    ],
+  },
   {
     label: '교재 1-1권 자모 (1~6단원)',
     presets: [

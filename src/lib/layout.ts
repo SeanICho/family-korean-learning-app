@@ -55,8 +55,8 @@ export function layoutPages(items: string[], s: SheetSettings): Page[] {
   const groupGap = box * 0.35;
   const cols = Math.max(1, Math.floor(contentW / box));
   const rowsPerPage = Math.max(1, Math.floor((contentH + rowGap) / (box + rowGap)));
-  // 칸들을 가운데 정렬하기 위한 왼쪽 여백
-  const left = MARGIN + (contentW - cols * box) / 2;
+  const left = MARGIN;
+  const maxW = contentW + 0.01;
 
   // 1) 항목마다 줄(row) 목록을 만든다. 각 줄은 칸의 (열 위치, 종류, 글자) 목록.
   type RowCell = { col: number; offset: number; kind: CellKind; ch: string };
@@ -87,12 +87,12 @@ export function layoutPages(items: string[], s: SheetSettings): Page[] {
 
     for (const kind of kinds) {
       const len = chars.length;
-      const fits = col === 0 || col * box + offset + gap + len * box <= cols * box;
+      const fits = col === 0 || col * box + offset + gap + len * box <= maxW;
       if (!fits) newRow();
       if (col > 0) offset += gap;
       for (const ch of chars) {
         // 아주 긴 문장은 칸 단위로 줄을 넘긴다.
-        if (col * box + offset + box > cols * box + 0.01) newRow();
+        if (col * box + offset + box > maxW) newRow();
         row.push({ col, offset, kind, ch });
         col++;
       }
